@@ -1,8 +1,21 @@
-# vmctl 0.0.9
+# vmctl
+
+[![Version](https://img.shields.io/github/v/release/tlh45342/vmctl)](https://github.com/tlh45342/vmctl/releases/latest)
+[![Windows build](https://github.com/tlh45342/vmctl/actions/workflows/windows-build.yml/badge.svg?branch=main)](https://github.com/tlh45342/vmctl/actions/workflows/windows-build.yml)
+[![Linux build](https://github.com/tlh45342/vmctl/actions/workflows/linux-build.yml/badge.svg?branch=main)](https://github.com/tlh45342/vmctl/actions/workflows/linux-build.yml)
+[![License: MIT](https://img.shields.io/github/license/tlh45342/vmctl)](LICENSE)
 
 `vmctl` is the command-line tool for the **Foundry** project. It communicates
 with a Foundry server to manage virtual-machine objects, consoles, configuration,
 and automation scripts.
+
+## Download
+
+**[Download the latest Windows release](https://github.com/tlh45342/vmctl/releases/latest)**
+
+The download includes the vmctl command-line utility, not VM Manager or the emulator executables. Install the desired emulator separately.
+
+[Development builds](https://github.com/tlh45342/vmctl/actions) are also available through GitHub Actions.
 
 Clone the repository:
 
