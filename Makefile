@@ -14,7 +14,7 @@
 #   make rebuild
 #
 # Default install locations:
-#   Windows: C:/Program Files/libvm/bin
+#   Windows: %USERPROFILE%/.local/bin
 #   Linux:   ~/.local/bin
 #   macOS:   ~/.local/bin
 #
@@ -35,6 +35,8 @@ SOURCES := \
 
 OBJECTS := \
 	$(BUILD_DIR)/main.o \
+	$(BUILD_DIR)/direct.o \
+	$(BUILD_DIR)/machine_config.o \
 	$(BUILD_DIR)/cli.o \
 	$(BUILD_DIR)/session.o \
 	$(BUILD_DIR)/config.o
@@ -46,6 +48,7 @@ ifeq ($(OS),Windows_NT)
 
 	CC := gcc
 	EXEEXT := .exe
+	SOCKLIBS := -lws2_32
 
 	GNU_BIN ?= C:/Program Files/GNU/bin
 
@@ -53,7 +56,7 @@ ifeq ($(OS),Windows_NT)
 	RM_RF   ?= "$(GNU_BIN)/rm.exe" -rf
 	CP      ?= "$(GNU_BIN)/cp.exe" -f
 
-	PREFIX ?= C:/Program Files/libvm
+	PREFIX ?= $(USERPROFILE)/.local
 
 else
 
@@ -85,9 +88,13 @@ BINDIR := $(PREFIX)/bin
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	$(CC) $(OBJECTS) -o $(TARGET)
+	$(CC) $(OBJECTS) -o $(TARGET) $(SOCKLIBS)
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+$(BUILD_DIR)/machine_config.o: src/machine_config.c include/machine_config.h
+	@$(MKDIR_P) "$(BUILD_DIR)"
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(wildcard include/*.h)
 	@$(MKDIR_P) "$(BUILD_DIR)"
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 

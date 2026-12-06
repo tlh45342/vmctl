@@ -14,6 +14,8 @@
 #include "session.h"
 
 #include <stdio.h>
+#include <string.h>
+int direct_machine(const char *path,const char *verb);
 
 #ifdef _WIN32
 #include <io.h>
@@ -28,6 +30,7 @@ int main(int argc, char **argv)
     vmctl_session_t session;
     int rc;
 
+    if(argc==4 && !strcmp(argv[1],"--machine")) return direct_machine(argv[2],argv[3]);
     session_init(&session);
 
     if (config_load_default(&session) != 0) {

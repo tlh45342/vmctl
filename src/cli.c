@@ -43,7 +43,7 @@
 #define MAX_ARGS       64
 #define MAX_RESPONSE   65536
 #define MAX_TOKEN      1024
-#define VMCTL_VERSION  "0.0.8"
+#define VMCTL_VERSION  "0.0.9"
 
 typedef int (*command_fn)(
     vmctl_session_t *session,
