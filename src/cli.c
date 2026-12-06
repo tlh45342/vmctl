@@ -538,6 +538,11 @@ static int request(
     FILE *body_file = NULL;
     int rc;
 
+    if (!session->endpoint[0]) {
+        fprintf(stderr, "vmctl: configure an endpoint with config set endpoint <url>\n");
+        return 1;
+    }
+
     if (!create_temp_file(
             output_path,
             sizeof(output_path),

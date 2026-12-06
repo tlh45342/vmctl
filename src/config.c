@@ -20,6 +20,7 @@
 #include "config.h"
 
 #include <ctype.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -131,6 +132,8 @@ int config_load_default(vmctl_session_t *session)
 
     file = fopen(path, "r");
     if (!file) {
+        if (errno == ENOENT)
+            return 0;
         fprintf(stderr, "vmctl: cannot open %s\n", path);
         return 1;
     }
@@ -184,11 +187,6 @@ int config_load_default(vmctl_session_t *session)
     }
 
     fclose(file);
-
-    if (!session->endpoint[0]) {
-        fprintf(stderr, "vmctl: default endpoint is missing\n");
-        return 1;
-    }
 
     return 0;
 }
